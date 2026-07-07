@@ -1,0 +1,265 @@
+/* Center Layout Base */
+.wallet-page-container {
+  background-color: #0f172a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Master Dimension Wrapper */
+.wallet-wrapper {
+  position: relative;
+  width: 340px;
+  height: 560px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Cards Stack Track Base */
+.cards-stack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* --- ULTRA REALISTIC CREDIT CARD BODY --- */
+.credit-card {
+  position: absolute;
+  width: 300px;
+  height: 185px;
+  left: 20px;
+  border-radius: 15px;
+  padding: 18px;
+  box-sizing: border-box;
+  color: #ffffff;
+  cursor: pointer;
+  pointer-events: auto;
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3), 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: bottom 0.4s cubic-bezier(0.25, 1, 0.5, 1), transform 0.4s ease, z-index 0s linear;
+}
+
+/* Active Highlight Nudge */
+.credit-card.active {
+  box-shadow: 0 15px 32px rgba(0, 0, 0, 0.5);
+  transform: scale(1.02);
+}
+
+/* Premium Card Gradients */
+.stripe { background: linear-gradient(135deg, #635bff 0%, #3a31b3 100%); }
+.wise { background: linear-gradient(135deg, #00d074 0%, #008047 100%); }
+.paypal { background: linear-gradient(135deg, #00457c 0%, #002544 100%); }
+
+/* Satin Surface Light Sheen Overlay */
+.card-sheen {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 55%);
+  pointer-events: none;
+  border-radius: 15px;
+}
+
+/* Header Text Alignments */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-logo-text {
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+/* Contactless Wave Signal Lines */
+.contactless-wave {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  opacity: 0.7;
+}
+.contactless-wave span {
+  display: block;
+  border-right: 2px solid #ffffff;
+  border-radius: 50%;
+}
+.contactless-wave span:nth-child(1) { height: 6px; width: 3px; }
+.contactless-wave span:nth-child(2) { height: 10px; width: 5px; }
+.contactless-wave span:nth-child(3) { height: 14px; width: 7px; }
+
+.card-chip-container {
+  display: flex;
+  margin-top: 2px;
+}
+
+/* Realistic Metallic EMV Microchip */
+.card-chip {
+  width: 34px;
+  height: 24px;
+  background: linear-gradient(135deg, #fcd34d 0%, #d97706 100%);
+  border-radius: 4px;
+  position: relative;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+.card-chip::before {
+  content: '';
+  position: absolute;
+  top: 3px; left: 4px; right: 4px; bottom: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 2px;
+}
+.chip-line { position: absolute; background: rgba(0, 0, 0, 0.15); }
+.chip-line:nth-child(1) { top: 50%; left: 0; width: 100%; height: 1px; }
+.chip-line:nth-child(2) { left: 50%; top: 0; width: 1px; height: 100%; }
+
+/* Card Number Configuration */
+.card-number {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Card Footer Detail Blocks */
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.card-bottom label {
+  display: block;
+  font-size: 7px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+
+.holder-name, .expiry-date {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* --- SOLID MATTE LEATHER WALLET SHELL --- */
+.wallet-shell {
+  position: relative;
+  width: 340px;
+  height: 240px;
+  background: #150f0c;
+  border-radius: 20px 20px 32px 32px;
+  z-index: 5;
+  box-shadow: 
+    inset 0 20px 35px rgba(0, 0, 0, 0.7), 
+    inset 0 4px 10px rgba(0, 0, 0, 0.5),
+    0 15px 40px rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+}
+
+/* Top Slit Line Accent */
+.wallet-slot-line {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 0 0 3px 3px;
+}
+
+/* Balance Panel Dashboard Layout */
+.balance-section {
+  text-align: center;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* --- INDIVIDUAL ACCOUNT BALANCE STYLING --- */
+.account-specific-balance {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.account-label {
+  font-size: 11px;
+  color: #a1a1aa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+.account-amount {
+  font-size: 13px;
+  font-weight: 700;
+  color: #38bdf8; /* Distinct bright color variant for individual cards */
+  font-family: monospace;
+  transition: filter 0.25s ease-out;
+}
+
+.account-amount.obscured {
+  filter: blur(5px);
+}
+
+/* Total Balance Styles */
+.balance {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: filter 0.25s ease-out;
+  display: inline-block;
+  font-family: monospace;
+}
+
+.balance.obscured {
+  filter: blur(8px);
+}
+
+.meta-label {
+  font-size: 10px;
+  color: #52525b;
+  margin: 6px 0 16px 0;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+.reveal-trigger {
+  font-size: 11px;
+  color: #a1a1aa;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: color 0.2s ease;
+}
+
+.reveal-trigger:hover {
+  color: #ffffff;
+}
